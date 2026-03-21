@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'auth_interceptor.dart';
 import '../models/auth_status.dart';
 import '../models/import_job.dart';
 import '../models/linked_playlist.dart';
@@ -12,12 +13,20 @@ class ApiClient {
   final Dio _dio;
   final String baseUrl;
 
-  ApiClient(this.baseUrl)
-      : _dio = Dio(BaseOptions(
+  ApiClient(
+    this.baseUrl, {
+    String? Function()? getToken,
+    void Function()? onUnauthorized,
+  }) : _dio = Dio(BaseOptions(
           baseUrl: baseUrl,
           connectTimeout: const Duration(seconds: 5),
           receiveTimeout: const Duration(seconds: 10),
-        ));
+        )) {
+    _dio.interceptors.add(AuthInterceptor(
+      getToken: getToken ?? () => null,
+      onUnauthorized: onUnauthorized ?? () {},
+    ));
+  }
 
   // ── Library ─────────────────────────────────────────────────────────────
 
@@ -40,6 +49,13 @@ class ApiClient {
   }
 
   Future<void> refreshLibrary() => _dio.post('/library/refresh');
+
+  Future<void> startRetag() => _dio.post('/library/retag');
+
+  Future<Map<String, dynamic>> getRetagStatus() async {
+    final res = await _dio.get<Map<String, dynamic>>('/library/retag/status');
+    return res.data!;
+  }
 
   Future<Track> uploadTrack(String filePath, String filename) async {
     final formData = FormData.fromMap({
@@ -165,6 +181,14 @@ class ApiClient {
   Future<void> deleteLinkedPlaylist(String id) => _dio.delete('/import/linked/$id');
 
   // ── Auth ─────────────────────────────────────────────────────────────────
+
+  Future<String> login(String username, String password) async {
+    final res = await _dio.post<Map<String, dynamic>>(
+      '/auth/login',
+      data: {'username': username, 'password': password},
+    );
+    return res.data!['access_token'] as String;
+  }
 
   Future<String> getSpotifyAuthUrl() async {
     final res = await _dio.get<Map<String, dynamic>>('/auth/spotify/authorize');

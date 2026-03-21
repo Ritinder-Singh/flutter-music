@@ -11,38 +11,53 @@ class SyncNotifier extends Notifier<SyncStatus> {
   @override
   SyncStatus build() {
     ref.onDispose(() => _pollTimer?.cancel());
-    // Fetch initial status
     _fetchStatus();
     return const SyncStatus();
   }
 
   Future<void> _fetchStatus() async {
     try {
-      final client = ref.read(apiClientProvider);
-      final status = await client.getSyncStatus();
+      final status = await ref.read(apiClientProvider).getSyncStatus();
       state = status;
-      // Keep polling while a sync is running
       if (status.isRunning) {
-        _startPolling();
+        _startFastPolling();
+      } else {
+        _startIdlePolling();
       }
     } catch (_) {
-      // Server unreachable — keep idle state
+      // Server unreachable — keep current state, retry on next idle tick
+      _startIdlePolling();
     }
   }
 
-  void _startPolling() {
+  // 1s polling while a sync is actively running
+  void _startFastPolling() {
     _pollTimer?.cancel();
     _pollTimer = Timer.periodic(const Duration(seconds: 1), (_) async {
       try {
         final status = await ref.read(apiClientProvider).getSyncStatus();
         state = status;
         if (status.isDone) {
-          _pollTimer?.cancel();
-          _pollTimer = null;
+          _startIdlePolling();
         }
       } catch (_) {
-        _pollTimer?.cancel();
-        _pollTimer = null;
+        _startIdlePolling();
+      }
+    });
+  }
+
+  // 5s polling at idle — keeps iPod connection status fresh without user hitting refresh
+  void _startIdlePolling() {
+    _pollTimer?.cancel();
+    _pollTimer = Timer.periodic(const Duration(seconds: 5), (_) async {
+      try {
+        final status = await ref.read(apiClientProvider).getSyncStatus();
+        state = status;
+        if (status.isRunning) {
+          _startFastPolling();
+        }
+      } catch (_) {
+        // Server unreachable — keep trying
       }
     });
   }
@@ -53,7 +68,7 @@ class SyncNotifier extends Notifier<SyncStatus> {
             playlistIds: playlistIds,
             dryRun: dryRun,
           );
-      _startPolling();
+      _startFastPolling();
     } catch (e) {
       state = SyncStatus(status: 'error', errors: [e.toString()]);
     }

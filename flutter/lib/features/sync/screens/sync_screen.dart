@@ -305,22 +305,31 @@ class _SyncScreenState extends ConsumerState<SyncScreen> {
             color: const Color(0xFF1C1C1E),
             borderRadius: BorderRadius.circular(12),
           ),
-          child: Column(
+          child: RadioGroup<bool>(
+            groupValue: _syncAll,
+            onChanged: (v) {
+              if (v != null) setState(() => _syncAll = v);
+            },
+            child: Column(
             children: [
               RadioListTile<bool>(
                 title: const Text('Entire library'),
                 value: true,
-                groupValue: _syncAll,
                 activeColor: const Color(0xFFFF9500),
-                onChanged: (v) => setState(() => _syncAll = true),
               ),
               const Divider(height: 1, indent: 16),
-              RadioListTile<bool>(
-                title: const Text('Selected playlists'),
-                value: false,
-                groupValue: _syncAll,
-                activeColor: const Color(0xFFFF9500),
-                onChanged: playlists.isEmpty ? null : (v) => setState(() => _syncAll = false),
+              AbsorbPointer(
+                absorbing: playlists.isEmpty,
+                child: RadioListTile<bool>(
+                  title: Text(
+                    'Selected playlists',
+                    style: TextStyle(
+                      color: playlists.isEmpty ? Colors.grey : null,
+                    ),
+                  ),
+                  value: false,
+                  activeColor: const Color(0xFFFF9500),
+                ),
               ),
               if (!_syncAll && playlists.isNotEmpty) ...[
                 const Divider(height: 1, indent: 16),
@@ -349,6 +358,7 @@ class _SyncScreenState extends ConsumerState<SyncScreen> {
                 ),
               ],
             ],
+          ),
           ),
         ),
       ],

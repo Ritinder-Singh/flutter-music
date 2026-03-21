@@ -1,3 +1,4 @@
+import asyncio
 import os
 from typing import Optional
 
@@ -8,6 +9,7 @@ from fastapi.responses import FileResponse, Response
 from mutagen.easyid3 import EasyID3
 
 from models.track import Album, Artist, Track, TrackUpdate
+from services.retagger import get_retag_status, retag_library
 
 # Register ISRC as a writable EasyID3 key (maps to ID3 TSRC frame) so the
 # PATCH endpoint can write it for MP3 files the same way as other tags.
@@ -220,3 +222,33 @@ def refresh_library():
     """Force a rescan of the library directory."""
     tracks = scanner_get_library(LIBRARY_PATH, force_refresh=True)
     return {"track_count": len(tracks)}
+
+
+@router.post("/retag", status_code=202)
+async def start_retag():
+    """
+    Look up proper metadata (title, artist, album, art) for every track in the
+    library and write the tags back to the files.  Sources: Spotify import queue,
+    MusicBrainz (ISRC + text search), Cover Art Archive.
+    Poll GET /library/retag/status for progress.
+    """
+    status = get_retag_status()
+    if status.status == "running":
+        raise HTTPException(status_code=409, detail="Retag already running")
+    asyncio.create_task(retag_library())
+    return {"status": "started"}
+
+
+@router.get("/retag/status")
+def retag_status():
+    """Return current retag job progress."""
+    s = get_retag_status()
+    return {
+        "status": s.status,
+        "total": s.total,
+        "processed": s.processed,
+        "progress_pct": s.progress_pct,
+        "current_track": s.current_track,
+        "updated": s.updated,
+        "failed": s.failed,
+    }

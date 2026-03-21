@@ -1,0 +1,40 @@
+services:
+  pixelpod-server-staging:
+    image: registry.lan:5000/pixelpod-server:staging
+    ports:
+      - "8010:8000"
+    environment:
+      LIBRARY_PATH: /music
+      DATA_PATH: /data
+      YTDLP_COOKIES_PATH: /data/youtube_cookies.txt
+      MAX_CONCURRENT_DOWNLOADS: "2"
+      DEBUG: "true"
+      SPOTIFY_CLIENT_ID: ${SPOTIFY_CLIENT_ID:-}
+      SPOTIFY_CLIENT_SECRET: ${SPOTIFY_CLIENT_SECRET:-}
+      SPOTIFY_REDIRECT_URI: ${SPOTIFY_REDIRECT_URI:-http://localhost:8010/auth/spotify/callback}
+      SPOTIFY_USERNAME: ${SPOTIFY_USERNAME:-}
+      SPOTIFY_PASSWORD: ${SPOTIFY_PASSWORD:-}
+      JWT_SECRET: ${JWT_SECRET:-change-me}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD_HASH: ${ADMIN_PASSWORD_HASH:-}
+    volumes:
+      - ${MUSIC_DIR:-$HOME/Music/PixelPod}:/music:ro
+      - pixelpod_data_staging:/data
+      - type: bind
+        source: ${IPOD_MEDIA_ROOT:-/media}
+        target: /media
+        bind:
+          propagation: rslave
+    restart: unless-stopped
+
+  pixelpod-web-staging:
+    image: nginx:alpine
+    ports:
+      - "8011:80"
+    volumes:
+      - ./nginx-staging.conf:/etc/nginx/conf.d/default.conf:ro
+      - ${WEB_STAGING_DIR:-/var/pixelpod/web-staging}:/usr/share/nginx/html:ro
+    restart: unless-stopped
+
+volumes:
+  pixelpod_data_staging:

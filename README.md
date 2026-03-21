@@ -1,42 +1,46 @@
 # PixelPod — Modern Companion App for iPod
 
-A cross-platform companion app that bridges classic iPod hardware with modern music management workflows. Manage your local audio library, build playlists, sync tracks to your iPod, and import music from Spotify, YouTube Music, and Apple Music — all from a Flutter app or native SwiftUI iPhone app, backed by a self-hosted FastAPI server.
+A cross-platform companion app that bridges classic iPod hardware with modern music management workflows. Manage your local audio library, build playlists, sync tracks to a Rockbox iPod, and import music from Spotify, YouTube Music, and Apple Music — all from a Flutter app or native SwiftUI iPhone app, backed by a self-hosted FastAPI server on a Raspberry Pi.
 
 ---
 
 ## What It Does
 
-iPods are great for offline listening, but their native management software is outdated and platform-locked. PixelPod fills that gap with a modern, self-hosted alternative:
-
-- **Library management** — Browse, search, upload, and organize your local audio collection
-- **Playlist management** — Create and edit playlists synced to your iPod
+- **Library management** — Browse, search, upload, edit metadata, and organize your local audio collection
 - **Music import** — Import playlists from Spotify, YouTube Music, and Apple Music with Chromaprint fingerprint verification
-- **iPod sync** — Sync tracks and playlists directly to a connected iPod
-- **Audio playback** — Stream from your library with background playback and lock screen controls
-- **Self-hosted backend** — FastAPI server runs on your own hardware (Raspberry Pi, NAS, etc.) so your music never leaves your network
+- **Metadata enrichment** — Automatically fix track tags and album art via MusicBrainz + Cover Art Archive
+- **Playlist management** — Create and edit playlists synced to your iPod
+- **iPod sync (Rockbox)** — Direct file copy to Rockbox iPod filesystem; no iTunes DB required
+- **Audio playback** — In-app streaming with background playback and lock screen controls
+- **JWT authentication** — Secure login gate for the Flutter Web app
+- **Self-hosted backend** — FastAPI server on a Raspberry Pi; your music never leaves your network
+- **CI/CD pipeline** — Jenkins on Raspberry Pi with Podman, email notifications, and one-command production deploys
 
 ---
 
 ## Architecture
 
 ```
-Flutter App (6 platforms)          Swift iPhone App
+Flutter App (6 platforms)       Swift iPhone App (iOS 17+)
          │                                │
-         │        HTTP (local network)    │
+         │         HTTP (LAN)             │
          └──────────────┬─────────────────┘
                         ▼
            Python FastAPI Backend
-             Raspberry Pi / Docker
+         Raspberry Pi — Podman containers
                         │
-                        ▼
-             Local Audio Library
+              ┌─────────┴──────────┐
+              ▼                    ▼
+       /music (library)    /media (iPod USB)
+
+Jenkins ─── registry.lan:5000 ─── Grafana / Prometheus
 ```
 
-**Flutter frontend (`flutter/`):** Single Dart codebase targeting Android, iOS, Windows, macOS, Linux, and Web
+**Flutter (`flutter/`):** Single Dart codebase — Android, iOS, macOS, Windows, Linux, Web
 
-**Swift app (`swift/`):** Native SwiftUI iPhone app — second first-class iOS client, iOS 17+
+**Swift (`swift/`):** Native SwiftUI iPhone app — iOS 17+
 
-**Backend (`server/`):** Python FastAPI — local audio library management, music import pipeline, iPod sync — deployed via Docker on a Raspberry Pi cluster
+**Backend (`server/`):** Python FastAPI — library management, import pipeline, Rockbox sync, JWT auth
 
 ---
 
@@ -44,50 +48,71 @@ Flutter App (6 platforms)          Swift iPhone App
 
 | Layer | Technology |
 |---|---|
-| Flutter frontend | Flutter / Dart, Riverpod, go_router, just_audio |
-| Swift frontend | SwiftUI, @Observable, Swift Testing, AVFoundation |
+| Flutter frontend | Flutter / Dart, Riverpod, go_router, just_audio, audio_service |
+| Swift frontend | SwiftUI, @Observable, AVFoundation |
 | Backend | Python, FastAPI, mutagen, yt-dlp, spotipy, APScheduler |
+| Auth | JWT (python-jose) + Argon2 password hashing + slowapi rate limiting |
 | Fingerprinting | Chromaprint / fpcalc, pyacoustid |
-| Deployment | Docker, Raspberry Pi |
+| Deployment | Podman, Raspberry Pi, Jenkins CI/CD |
 
 ---
 
-## Getting Started
+## Quick Start
 
-### Prerequisites
+### 1. Run the backend
 
-- Flutter SDK `^3.10.0`
-- Python 3.11+ with [uv](https://docs.astral.sh/uv/)
-- Docker (for backend deployment on Pi)
-- Xcode 15+ (Swift app, macOS only)
+```bash
+cd server
+cp .env.example .env       # fill in credentials — see GUIDE.md §18
+uv sync
+uv run uvicorn main:app --reload
+# API docs: http://localhost:8000/docs
+```
 
-### Run the Flutter app
+### 2. Run the Flutter app (development)
 
 ```bash
 cd flutter
 flutter pub get
-flutter run -d macos   # or android / ios / chrome
+make run-dev               # or: flutter run --dart-define-from-file=config/development.json
 ```
 
-### Run the backend server (local dev)
+### 3. Build for production
+
+Edit `flutter/config/production.json` with your Raspberry Pi's IP, then:
+
+```bash
+# Android APK
+cd flutter && make apk-prod
+
+# Flutter Web
+cd flutter && make web-prod
+
+# Staging APK / Web
+cd flutter && make apk-staging
+cd flutter && make web-staging
+```
+
+### 4. Deploy server on Raspberry Pi
 
 ```bash
 cd server
-uv sync
-.venv/bin/uvicorn main:app --reload
-# API docs: http://localhost:8000/docs
+# Production
+podman-compose up -d --build
+
+# Staging (separate containers on different ports)
+podman-compose -f docker-compose.staging.yml up -d
+
+# Or use the deploy script:
+./scripts/deploy-pixelpod.sh staging    # or: production, all
 ```
 
-### Run the backend server (Docker / Raspberry Pi)
+### 5. Swift app (iOS)
 
 ```bash
-cd server
-MUSIC_DIR=/path/to/music docker compose up
+open swift/PixelPod.xcodeproj
+# See swift/SETUP.md for signing instructions
 ```
-
-### Build and run the Swift app
-
-Open `swift/PixelPod.xcodeproj` in Xcode, select your device, and press `⌘R`. See `swift/SETUP.md` for signing instructions.
 
 ---
 
@@ -100,10 +125,31 @@ Open `swift/PixelPod.xcodeproj` in Xcode, select your device, and press `⌘R`. 
 | macOS | Flutter |
 | Windows | Flutter |
 | Linux | Flutter |
-| Web | Flutter |
+| Web | Flutter (JWT login required) |
+
+---
+
+## Environments
+
+| Environment | API Port | Web Port | Image Tag |
+|---|---|---|---|
+| Production | 8000 | — | `:latest` |
+| Staging | 8010 | 8011 | `:staging` |
+
+---
+
+## Documentation
+
+| File | Purpose |
+|---|---|
+| `GUIDE.md` | Complete setup and usage guide — start here |
+| `FEATURE_MAP.md` | Detailed implementation status for every endpoint, screen, and service |
+| `TODO.md` | Development roadmap and known issues |
+| `CLAUDE.md` | Context for AI-assisted development |
+| `swift/SETUP.md` | Xcode signing + deploy instructions |
 
 ---
 
 ## Project Status
 
-Fully implemented across all phases: library management, audio playback, iPod sync, music import pipeline (Spotify / YouTube Music / Apple Music), and a native Swift iPhone app. Backend runs on a self-hosted Raspberry Pi via Docker.
+Fully implemented: library management, audio playback, Rockbox iPod sync, music import pipeline (Spotify / YouTube Music / Apple Music), metadata enrichment, JWT authentication, native Swift iPhone app, and a complete CI/CD pipeline on Raspberry Pi with Jenkins + Podman.

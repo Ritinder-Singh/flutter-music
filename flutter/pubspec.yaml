@@ -10,7 +10,6 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  cupertino_icons: ^1.0.8
   freezed_annotation: ^2.4.0
   # Navigation
   go_router: ^13.0.0
@@ -25,6 +24,8 @@ dependencies:
   audio_service: ^0.18.12
   # File picking for upload
   file_picker: ^8.1.0
+  # Open URLs in browser / copy to clipboard
+  url_launcher: ^6.3.0
 
 dev_dependencies:
   flutter_test:

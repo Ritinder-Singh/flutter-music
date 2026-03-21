@@ -30,7 +30,8 @@ class NowPlayingScreen extends ConsumerWidget {
         title: Column(
           children: [
             const Text('Now Playing', style: TextStyle(fontSize: 12, color: Colors.grey)),
-            Text(track.album, style: const TextStyle(fontSize: 13)),
+            if (track.album.isNotEmpty && track.album != 'Unknown Album')
+              Text(track.album, style: const TextStyle(fontSize: 13)),
           ],
         ),
         centerTitle: true,

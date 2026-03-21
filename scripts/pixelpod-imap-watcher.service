@@ -1,0 +1,21 @@
+[Unit]
+Description=PixelPod IMAP Watcher — monitors inbox for production deploy approvals
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/developer/PixelPod
+ExecStart=/usr/bin/python3 /home/pi/developer/PixelPod/scripts/imap_watcher.py
+Restart=on-failure
+RestartSec=30
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=pixelpod-imap-watcher
+
+# Load secrets from .env
+EnvironmentFile=/home/pi/developer/PixelPod/server/.env
+
+[Install]
+WantedBy=multi-user.target

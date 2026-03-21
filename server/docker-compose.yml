@@ -1,5 +1,6 @@
 services:
   pixelpod-server:
+    image: registry.lan:5000/pixelpod-server:latest
     build: .
     ports:
       - "8000:8000"
@@ -7,7 +8,7 @@ services:
       LIBRARY_PATH: /music
       DATA_PATH: /data
       YTDLP_COOKIES_PATH: /data/youtube_cookies.txt
-      MAX_CONCURRENT_DOWNLOADS: "2"
+      MAX_CONCURRENT_DOWNLOADS: "5"
       # ── Spotify OAuth ──────────────────────────────────────────────────────
       # Register http://<pi-ip>:8000/auth/spotify/callback in your Spotify app
       SPOTIFY_CLIENT_ID: ${SPOTIFY_CLIENT_ID:-}
@@ -21,6 +22,14 @@ services:
       - ${MUSIC_DIR:-$HOME/Music/PixelPod}:/music
       # Persistent server state: playlists, import queue, auth tokens, yt-dlp cookies
       - pixelpod_data:/data
+      # iPod mount passthrough — rslave propagation lets the container see new
+      # device mounts that happen on the host after the container starts.
+      # Override IPOD_MEDIA_ROOT=/run/media if your distro uses that path instead.
+      - type: bind
+        source: ${IPOD_MEDIA_ROOT:-/media}
+        target: /media
+        bind:
+          propagation: rslave
     restart: unless-stopped
 
 volumes:

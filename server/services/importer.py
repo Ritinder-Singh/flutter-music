@@ -14,7 +14,9 @@ from pathlib import Path
 from typing import Optional
 
 from models.import_job import DownloadItem, DownloadItemStatus, ImportJob, QueueStatus
+from models.playlist import Playlist
 from services.scanner import get_library, invalidate_cache, scan_track
+from services.storage import put_playlist
 from services.streaming_auth import get_spotify_client, get_ytdlp_cookie_args
 from services.verifier import compare_fingerprints, fingerprint_file, fingerprint_url_preview
 
@@ -53,14 +55,28 @@ def load_queue() -> None:
         data = json.loads(QUEUE_PATH.read_text())
         for job_id, job_data in data.items():
             _jobs[job_id] = ImportJob(**job_data)
-        # Any item that was mid-flight when the server died should be marked failed
+        # Reset mid-flight items and resume any jobs that still have pending work
         for job in _jobs.values():
             for item in job.items:
                 if item.status in (DownloadItemStatus.DOWNLOADING, DownloadItemStatus.VERIFYING):
-                    item.status = DownloadItemStatus.FAILED
-                    item.error = "Interrupted by server restart"
+                    item.status = DownloadItemStatus.PENDING
+                    item.error = None
+            has_pending = any(i.status == DownloadItemStatus.PENDING for i in job.items)
+            if job.status == QueueStatus.RUNNING and has_pending:
+                # Will be resumed via asyncio.create_task once the event loop is ready
+                job.status = QueueStatus.PENDING
     except Exception:
         pass
+
+
+async def resume_interrupted_jobs() -> None:
+    """Re-queue any jobs that were running when the server last shut down.
+    Called from FastAPI lifespan after the event loop is running."""
+    for job in list(_jobs.values()):
+        if job.status == QueueStatus.PENDING and any(
+            i.status == DownloadItemStatus.PENDING for i in job.items
+        ):
+            asyncio.create_task(_run_job(job.id))
 
 
 # ── Public API ────────────────────────────────────────────────────────────────
@@ -168,6 +184,24 @@ async def _run_job(job_id: str) -> None:
 
         failed = sum(1 for i in job.items if i.status == DownloadItemStatus.FAILED)
         job.status = QueueStatus.FAILED if failed == len(job.items) > 0 else QueueStatus.COMPLETED
+
+        # Persist a playlist from the confirmed tracks so it appears in the Playlists tab
+        if not job.playlist_id:
+            track_ids = [
+                i.track_id for i in job.items
+                if i.status == DownloadItemStatus.CONFIRMED and i.track_id
+            ]
+            if track_ids:
+                now = datetime.now(timezone.utc)
+                playlist = Playlist(
+                    id=str(uuid.uuid4()),
+                    name=job.playlist_name,
+                    track_ids=track_ids,
+                    created_at=now,
+                    updated_at=now,
+                )
+                put_playlist(playlist)
+                job.playlist_id = playlist.id
     except Exception as exc:
         job.status = QueueStatus.FAILED
         job.updated_at = datetime.now(timezone.utc)
@@ -358,47 +392,54 @@ def _is_duplicate(title: str, artist: str, isrc: Optional[str]) -> bool:
 
 async def _download_item(item: DownloadItem) -> Optional[str]:
     """Download a single track. Returns the path of the downloaded file or None."""
+    import tempfile, shutil
     cookie_args = get_ytdlp_cookie_args()
-    dest_dir = LIBRARY_PATH
 
-    if item.service == "spotify":
-        cmd = [
-            "spotdl",
-            "--output", dest_dir,
-            "--format", "m4a",
-            f"{item.title} {item.artist}",
-        ]
+    if item.source_url and ("youtube.com" in item.source_url or "youtu.be" in item.source_url):
+        target = item.source_url
     else:
-        if item.source_url and ("youtube.com" in item.source_url or "youtu.be" in item.source_url):
-            target = item.source_url
-        else:
-            target = f"ytsearch1:{item.title} {item.artist} official audio"
+        target = f"ytsearch1:{item.title} {item.artist}"
+
+    # Download to an isolated temp dir to avoid races between concurrent downloads
+    tmp_dir = tempfile.mkdtemp(prefix="pixelpod_dl_")
+    try:
         cmd = [
             "yt-dlp",
             "--extract-audio",
             "--audio-format", "m4a",
             "--audio-quality", "0",
-            "--output", os.path.join(dest_dir, "%(title)s.%(ext)s"),
+            "--no-playlist",
+            "--embed-metadata",
+            "--embed-thumbnail",
+            "--output", os.path.join(tmp_dir, "%(title)s.%(ext)s"),
         ] + cookie_args + [target]
 
-    try:
         proc = await asyncio.create_subprocess_exec(
             *cmd,
             stdout=asyncio.subprocess.PIPE,
             stderr=asyncio.subprocess.PIPE,
-            cwd=dest_dir,
         )
-        await asyncio.wait_for(proc.communicate(), timeout=300)
+        try:
+            await asyncio.wait_for(proc.communicate(), timeout=300)
+        except asyncio.TimeoutError:
+            proc.kill()
+            return None
+
         if proc.returncode != 0:
             return None
-        # Find the most recently written audio file in the library dir
-        for ext in ("*.m4a", "*.mp3"):
-            files = sorted(Path(dest_dir).glob(ext), key=lambda p: p.stat().st_mtime, reverse=True)
+
+        # Find the downloaded file in the isolated temp dir
+        for ext in ("*.m4a", "*.mp3", "*.opus", "*.ogg"):
+            files = list(Path(tmp_dir).glob(ext))
             if files:
-                return str(files[0])
+                dest = os.path.join(LIBRARY_PATH, files[0].name)
+                shutil.move(str(files[0]), dest)
+                return dest
         return None
-    except (asyncio.TimeoutError, FileNotFoundError):
+    except FileNotFoundError:
         return None
+    finally:
+        shutil.rmtree(tmp_dir, ignore_errors=True)
 
 
 async def _verify_item(item: DownloadItem, dest_path: str) -> Optional[float]:

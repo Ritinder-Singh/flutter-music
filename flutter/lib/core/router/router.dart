@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../features/auth/screens/login_screen.dart';
+import '../../features/auth/providers/auth_token_provider.dart';
 import '../../features/import/screens/import_screen.dart';
 import '../../features/library/screens/library_screen.dart';
 import '../../features/library/screens/track_detail_screen.dart';
@@ -19,23 +21,32 @@ import '../providers/settings_provider.dart';
 
 final _routerProvider = Provider<GoRouter>((ref) {
   final serverUrl = ref.watch(serverUrlProvider);
-  return _buildRouter(serverUrl);
+  final authState = ref.watch(authTokenProvider);
+  return _buildRouter(serverUrl, authState);
 });
 
 GoRouter buildRouter(WidgetRef ref) => ref.watch(_routerProvider);
 
-GoRouter _buildRouter(String serverUrl) {
-  final hasUrl = serverUrl.isNotEmpty;
-
+GoRouter _buildRouter(String serverUrl, AsyncValue<String?> authState) {
   return GoRouter(
-    initialLocation: hasUrl ? '/' : '/onboarding',
+    initialLocation: '/',
     redirect: (ctx, state) {
-      final goingToOnboarding = state.matchedLocation == '/onboarding';
-      if (!hasUrl && !goingToOnboarding) return '/onboarding';
-      if (hasUrl && goingToOnboarding) return '/';
+      // While the token is loading from SharedPreferences, don't redirect
+      if (authState.isLoading) return null;
+
+      final token = authState.valueOrNull;
+      final onLogin = state.matchedLocation == '/login';
+      final onOnboarding = state.matchedLocation == '/onboarding';
+
+      if (token == null && !onLogin && !onOnboarding) return '/login';
+      if (token != null && onLogin) return '/';
       return null;
     },
     routes: [
+      GoRoute(
+        path: '/login',
+        builder: (_, __) => const LoginScreen(),
+      ),
       GoRoute(
         path: '/onboarding',
         builder: (_, __) => const OnboardingScreen(),

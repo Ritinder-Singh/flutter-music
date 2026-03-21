@@ -13,12 +13,19 @@ import shutil
 from pathlib import Path
 from typing import Optional
 
-# libgpod Python bindings — installed at system level on Raspberry Pi, not via pip
+# libgpod Python bindings — try the system package first (rare), then fall back
+# to our ctypes shim (gpod_ctypes.py + gpod_shim.so) compiled against libgpod-dev.
 try:
-    import gpod  # type: ignore
+    import gpod  # type: ignore[import]
     GPOD_AVAILABLE = True
 except ImportError:
-    GPOD_AVAILABLE = False
+    try:
+        import sys as _sys, os as _os
+        _sys.path.insert(0, _os.path.dirname(__file__))
+        import gpod_ctypes as gpod  # type: ignore[import]
+        GPOD_AVAILABLE = True
+    except Exception:
+        GPOD_AVAILABLE = False
 
 # Folder name inside the iPod's filesystem that identifies it
 _IPOD_MARKER = "iPod_Control"

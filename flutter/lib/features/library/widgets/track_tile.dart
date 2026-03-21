@@ -21,6 +21,15 @@ class TrackTile extends ConsumerWidget {
     this.onLongPress,
   });
 
+  static String _subtitle(String artist, String album) {
+    final a = artist == 'Unknown Artist' ? '' : artist;
+    final b = album == 'Unknown Album' ? '' : album;
+    if (a.isNotEmpty && b.isNotEmpty) return '$a · $b';
+    if (a.isNotEmpty) return a;
+    if (b.isNotEmpty) return b;
+    return '';
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final artUrl = ref.read(apiClientProvider).trackArtUrl(track.id);
@@ -43,7 +52,7 @@ class TrackTile extends ConsumerWidget {
         ),
       ),
       subtitle: Text(
-        '${track.artist} · ${track.album}',
+        _subtitle(track.artist, track.album),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: const TextStyle(fontSize: 12),
