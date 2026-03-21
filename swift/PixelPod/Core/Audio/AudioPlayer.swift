@@ -3,6 +3,7 @@ import Foundation
 import Observation
 
 @Observable
+@MainActor
 final class AudioPlayer {
     private(set) var currentTrack: Track?
     private(set) var isPlaying: Bool = false
@@ -27,8 +28,10 @@ final class AudioPlayer {
             object: item,
             queue: .main
         ) { [weak self] _ in
-            self?.isPlaying = false
-            self?.currentTime = 0
+            MainActor.assumeIsolated {
+                self?.isPlaying = false
+                self?.currentTime = 0
+            }
         }
     }
 
@@ -62,7 +65,9 @@ final class AudioPlayer {
     private func attachTimeObserver() {
         let interval = CMTime(seconds: 0.5, preferredTimescale: 1000)
         timeObserver = player?.addPeriodicTimeObserver(forInterval: interval, queue: .main) { [weak self] time in
-            self?.currentTime = time.seconds
+            MainActor.assumeIsolated {
+                self?.currentTime = time.seconds
+            }
         }
     }
 }

@@ -21,8 +21,8 @@ struct DownloadItem: Codable, Identifiable {
     let error: String?
     let confidenceScore: Double?
     let trackId: String?
-    let createdAt: Date
-    let updatedAt: Date
+    let createdAt: Date?
+    let updatedAt: Date?
 }
 
 struct ImportJob: Codable, Identifiable {
@@ -34,8 +34,8 @@ struct ImportJob: Codable, Identifiable {
     let status: QueueStatus
     let totalTracks: Int
     let items: [DownloadItem]
-    let createdAt: Date
-    let updatedAt: Date
+    let createdAt: Date?
+    let updatedAt: Date?
 
     var confirmedCount: Int { items.filter { $0.status == .confirmed }.count }
     var needsReviewCount: Int { items.filter { $0.status == .needsReview }.count }

@@ -44,17 +44,19 @@ enum Endpoint {
     func path(relativeTo baseURL: URL) -> URL {
         switch self {
         case .library(let sort, let limit, let offset):
-            var c = URLComponents(url: baseURL.appendingPathComponent("library"), resolvingAgainstBaseURL: false)!
+            let base = baseURL.appendingPathComponent("library")
+            guard var c = URLComponents(url: base, resolvingAgainstBaseURL: false) else { return base }
             c.queryItems = [
                 URLQueryItem(name: "sort", value: sort),
                 URLQueryItem(name: "limit", value: String(limit)),
                 URLQueryItem(name: "offset", value: String(offset)),
             ]
-            return c.url!
+            return c.url ?? base
         case .search(let q):
-            var c = URLComponents(url: baseURL.appendingPathComponent("library/search"), resolvingAgainstBaseURL: false)!
+            let base = baseURL.appendingPathComponent("library/search")
+            guard var c = URLComponents(url: base, resolvingAgainstBaseURL: false) else { return base }
             c.queryItems = [URLQueryItem(name: "q", value: q)]
-            return c.url!
+            return c.url ?? base
         case .albums:
             return baseURL.appendingPathComponent("library/albums")
         case .artists:

@@ -6,11 +6,14 @@ struct AlbumDetailView: View {
     @Environment(AudioPlayer.self) private var audioPlayer
     @State private var tracks: [Track] = []
     @State private var isLoading = true
+    @State private var error: String?
 
     var body: some View {
         Group {
             if isLoading {
                 LoadingView()
+            } else if let error {
+                ErrorView(message: error) { Task { await load() } }
             } else if tracks.isEmpty {
                 ContentUnavailableView("No Tracks", systemImage: "music.note")
             } else {
@@ -28,12 +31,18 @@ struct AlbumDetailView: View {
         }
         .navigationTitle(album.name)
         .navigationBarTitleDisplayMode(.large)
-        .task {
-            do {
-                let all = try await client.getTracks()
-                tracks = all.filter { $0.album == album.name && $0.artist == album.artist }
-            } catch {}
-            isLoading = false
+        .task { await load() }
+    }
+
+    private func load() async {
+        isLoading = true
+        error = nil
+        do {
+            let all = try await client.getTracks()
+            tracks = all.filter { $0.album == album.name && $0.artist == album.artist }
+        } catch {
+            self.error = error.localizedDescription
         }
+        isLoading = false
     }
 }

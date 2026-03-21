@@ -121,7 +121,7 @@ def review_item(job_id: str, item_id: str, accept: bool) -> bool:
 def _detect_service(url: str) -> str:
     if "spotify.com" in url:
         return "spotify"
-    if "music.youtube.com" in url or ("youtube.com" in url and "list=" in url):
+    if "music.youtube.com" in url or "youtube.com" in url or "youtu.be" in url:
         return "youtube_music"
     if "music.apple.com" in url:
         return "apple_music"

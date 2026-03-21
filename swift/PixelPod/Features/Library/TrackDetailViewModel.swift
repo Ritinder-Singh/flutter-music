@@ -12,6 +12,7 @@ final class TrackDetailViewModel {
     var isSaving = false
     var isDeleting = false
     var saveError: String?
+    var deleteError: String?
     var didDelete = false
 
     private let track: Track
@@ -53,11 +54,12 @@ final class TrackDetailViewModel {
 
     func deleteTrack() async {
         isDeleting = true
+        deleteError = nil
         do {
             try await client.deleteTrack(id: track.id)
             didDelete = true
         } catch {
-            saveError = error.localizedDescription
+            deleteError = error.localizedDescription
         }
         isDeleting = false
     }

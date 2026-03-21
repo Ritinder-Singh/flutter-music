@@ -4,7 +4,6 @@ struct PlaylistsView: View {
     @Environment(\.apiClient) private var client
     @State private var viewModel: PlaylistsViewModel?
     @State private var showCreateSheet = false
-    @State private var newPlaylistName = ""
 
     var body: some View {
         Group {
@@ -35,6 +34,8 @@ struct PlaylistsView: View {
                     }
                     .refreshable { await vm.load() }
                 }
+            } else {
+                LoadingView()
             }
         }
         .navigationTitle("Playlists")

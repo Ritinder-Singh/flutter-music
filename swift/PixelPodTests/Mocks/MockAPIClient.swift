@@ -1,7 +1,7 @@
 import Foundation
 @testable import PixelPod
 
-final class MockAPIClient: APIClientProtocol {
+final class MockAPIClient: APIClientProtocol, @unchecked Sendable {
     // Configurable return values
     var tracksToReturn: [Track] = []
     var albumsToReturn: [Album] = []

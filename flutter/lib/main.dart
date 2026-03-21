@@ -10,15 +10,23 @@ import 'core/providers/settings_provider.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final prefs = await SharedPreferences.getInstance();
-  final handler = await AudioService.init<PixelPodAudioHandler>(
-    builder: () => PixelPodAudioHandler(),
-    config: const AudioServiceConfig(
-      androidNotificationChannelId: 'com.example.app.audio',
-      androidNotificationChannelName: 'PixelPod',
-      androidNotificationOngoing: true,
-      androidStopForegroundOnPause: true,
-    ),
-  );
+
+  late final PixelPodAudioHandler handler;
+  try {
+    handler = await AudioService.init<PixelPodAudioHandler>(
+      builder: () => PixelPodAudioHandler(),
+      config: const AudioServiceConfig(
+        androidNotificationChannelId: 'com.example.app.audio',
+        androidNotificationChannelName: 'PixelPod',
+        androidNotificationOngoing: true,
+        androidStopForegroundOnPause: true,
+      ),
+    );
+  } catch (_) {
+    // Background audio service unavailable (e.g. emulator) — fall back to
+    // a plain handler so the app still launches and playback works in-app.
+    handler = PixelPodAudioHandler();
+  }
 
   runApp(
     ProviderScope(

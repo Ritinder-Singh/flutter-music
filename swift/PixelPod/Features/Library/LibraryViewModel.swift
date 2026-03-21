@@ -26,7 +26,7 @@ final class LibraryViewModel {
         isLoading = true
         error = nil
         do {
-            tracks = try await client.getTracks(sort: sortOrder.rawValue)
+            tracks = try await client.getTracks(sort: sortOrder.rawValue, limit: 1000, offset: 0)
         } catch {
             self.error = error.localizedDescription
         }
@@ -37,7 +37,7 @@ final class LibraryViewModel {
         isLoading = true
         error = nil
         do {
-            tracks = try await client.getTracks(sort: sortOrder.rawValue)
+            tracks = try await client.getTracks(sort: sortOrder.rawValue, limit: 1000, offset: 0)
         } catch {
             self.error = error.localizedDescription
         }

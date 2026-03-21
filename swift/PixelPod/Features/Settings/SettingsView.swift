@@ -5,8 +5,8 @@ struct SettingsView: View {
     @Environment(\.apiClient) private var client
     @State private var editableURL = ""
     @State private var authStatus: AuthStatus?
-    @State private var spotifyAuthURL: String?
     @State private var isFetchingAuthURL = false
+    @State private var connectError: String?
     @State private var showResetConfirm = false
 
     var body: some View {
@@ -40,6 +40,9 @@ struct SettingsView: View {
                                 .buttonStyle(.borderless)
                             if isFetchingAuthURL { ProgressView().scaleEffect(0.7) }
                         }
+                    }
+                    if let connectError {
+                        Text(connectError).font(.caption).foregroundStyle(.red)
                     }
                     HStack {
                         Label("YouTube Music", systemImage: "play.rectangle")
@@ -93,11 +96,15 @@ struct SettingsView: View {
 
     private func connectSpotify() {
         isFetchingAuthURL = true
+        connectError = nil
         Task {
-            if let url = try? await client.getSpotifyAuthURL() {
+            do {
+                let url = try await client.getSpotifyAuthURL()
                 if let openURL = URL(string: url) {
                     await UIApplication.shared.open(openURL)
                 }
+            } catch {
+                connectError = error.localizedDescription
             }
             isFetchingAuthURL = false
         }

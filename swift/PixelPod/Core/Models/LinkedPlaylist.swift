@@ -8,5 +8,5 @@ struct LinkedPlaylist: Codable, Identifiable {
     let playlistName: String
     let lastSyncedAt: Date?
     let schedule: String
-    let createdAt: Date
+    let createdAt: Date?
 }

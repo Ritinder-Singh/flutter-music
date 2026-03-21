@@ -14,7 +14,21 @@ actor APIClient: APIClientProtocol {
         self.session = URLSession(configuration: .default)
         self.decoder = JSONDecoder()
         decoder.keyDecodingStrategy = .convertFromSnakeCase
-        decoder.dateDecodingStrategy = .iso8601
+        // FastAPI serialises datetimes as "2026-03-21T09:51:00.000000" (no timezone
+        // suffix, with fractional seconds) which .iso8601 rejects.
+        decoder.dateDecodingStrategy = .custom { dec in
+            let str = try dec.singleValueContainer().decode(String.self)
+            let isoFull = ISO8601DateFormatter()
+            isoFull.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+            let isoBasic = ISO8601DateFormatter()
+            isoBasic.formatOptions = [.withInternetDateTime]
+            if let d = isoFull.date(from: str) { return d }
+            if let d = isoBasic.date(from: str) { return d }
+            if let d = isoFull.date(from: str + "Z") { return d }
+            if let d = isoBasic.date(from: str + "Z") { return d }
+            throw DecodingError.dataCorruptedError(in: try dec.singleValueContainer(),
+                debugDescription: "Cannot decode date: \(str)")
+        }
         self.encoder = JSONEncoder()
         encoder.keyEncodingStrategy = .convertToSnakeCase
         encoder.dateEncodingStrategy = .iso8601
@@ -97,12 +111,10 @@ actor APIClient: APIClientProtocol {
         let filename = fileURL.lastPathComponent
         let mimeType = mimeType(for: fileURL.pathExtension)
 
-        // Stream file without loading into memory
-        let fileSize = (try? FileManager.default.attributesOfItem(atPath: fileURL.path)[.size] as? Int) ?? 0
         let preamble = "--\(boundary)\r\nContent-Disposition: form-data; name=\"file\"; filename=\"\(filename)\"\r\nContent-Type: \(mimeType)\r\n\r\n"
         let epilogue = "\r\n--\(boundary)--\r\n"
-        let preambleData = preamble.data(using: .utf8)!
-        let epilogueData = epilogue.data(using: .utf8)!
+        let preambleData = Data(preamble.utf8)
+        let epilogueData = Data(epilogue.utf8)
 
         var bodyData = preambleData
         bodyData.append(try Data(contentsOf: fileURL))
@@ -131,8 +143,6 @@ actor APIClient: APIClientProtocol {
     }
 
     func createPlaylist(name: String, trackIds: [String] = []) async throws -> Playlist {
-        let body = try encoder.encode(["name": name, "track_ids": trackIds] as [String: any Encodable])
-        // Use manual encoding to handle mixed type dict
         let payload = CreatePlaylistRequest(name: name, trackIds: trackIds)
         let data = try encoder.encode(payload)
         return try await request(.createPlaylist, method: "POST", body: data)

@@ -38,11 +38,12 @@ final class ImportViewModel {
         do {
             _ = try await client.importPlaylist(url: url)
             urlInput = ""
-            await loadQueue()
-            startPolling()
         } catch {
             self.error = error.localizedDescription
         }
+        // Always reload queue regardless of decode result — server accepted the job
+        await loadQueue()
+        startPolling()
         isSubmitting = false
     }
 

@@ -8,6 +8,8 @@ struct SearchView: View {
         Group {
             if let vm = viewModel {
                 SearchContentView(vm: vm)
+            } else {
+                LoadingView()
             }
         }
         .navigationTitle("Search")

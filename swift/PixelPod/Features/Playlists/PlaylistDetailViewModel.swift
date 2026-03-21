@@ -35,7 +35,7 @@ final class PlaylistDetailViewModel {
     func removeTrack(_ track: Track) async {
         let newIds = playlist.trackIds.filter { $0 != track.id }
         do {
-            _ = try await client.updatePlaylist(id: playlist.id, trackIds: newIds)
+            _ = try await client.updatePlaylist(id: playlist.id, name: nil, trackIds: newIds)
             tracks.removeAll { $0.id == track.id }
             allLibraryTracks.append(track)
         } catch {
@@ -46,7 +46,7 @@ final class PlaylistDetailViewModel {
     func addTrack(_ track: Track) async {
         let newIds = playlist.trackIds + [track.id]
         do {
-            _ = try await client.updatePlaylist(id: playlist.id, trackIds: newIds)
+            _ = try await client.updatePlaylist(id: playlist.id, name: nil, trackIds: newIds)
             tracks.append(track)
             allLibraryTracks.removeAll { $0.id == track.id }
         } catch {
