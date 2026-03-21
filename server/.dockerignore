@@ -1,0 +1,16 @@
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.venv
+.env
+.pytest_cache
+
+# Gitignored secrets — never bake into image
+data/spotify_tokens.json
+data/youtube_cookies.txt
+
+# Dev/test artifacts
+*.egg-info
+dist/
+build/

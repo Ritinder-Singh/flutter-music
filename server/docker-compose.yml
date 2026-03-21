@@ -4,27 +4,26 @@ services:
     ports:
       - "8000:8000"
     environment:
-      # Point LIBRARY_PATH at wherever your music lives on the host
       LIBRARY_PATH: /music
       DATA_PATH: /data
-      # Spotify OAuth — register http://<pi-ip>:8000/auth/spotify/callback in Spotify Developer Dashboard
+      YTDLP_COOKIES_PATH: /data/youtube_cookies.txt
+      MAX_CONCURRENT_DOWNLOADS: "2"
+      # ── Spotify OAuth ──────────────────────────────────────────────────────
+      # Register http://<pi-ip>:8000/auth/spotify/callback in your Spotify app
       SPOTIFY_CLIENT_ID: ${SPOTIFY_CLIENT_ID:-}
       SPOTIFY_CLIENT_SECRET: ${SPOTIFY_CLIENT_SECRET:-}
       SPOTIFY_REDIRECT_URI: ${SPOTIFY_REDIRECT_URI:-http://localhost:8000/auth/spotify/callback}
-      # librespot credentials for Spotify Premium audio streaming
+      # ── Spotify Premium streaming (librespot, for fingerprint reference audio)
       SPOTIFY_USERNAME: ${SPOTIFY_USERNAME:-}
       SPOTIFY_PASSWORD: ${SPOTIFY_PASSWORD:-}
-      # Path to yt-dlp YouTube Premium cookie file (export from browser while logged in)
-      YTDLP_COOKIES_PATH: /data/youtube_cookies.txt
-      MAX_CONCURRENT_DOWNLOADS: "2"
     volumes:
-      # Mount your local music directory (writable — uploads land here)
-      - ${MUSIC_DIR:-~/Music}:/music
-      # Persist all server state across container restarts:
-      #   playlists.json, queue.json, linked_playlists.json,
-      #   spotify_tokens.json (gitignored), youtube_cookies.txt (gitignored)
+      # Music library — host path defaults to ~/Music/PixelPod (created on first run)
+      - ${MUSIC_DIR:-$HOME/Music/PixelPod}:/music
+      # Persistent server state: playlists, import queue, auth tokens, yt-dlp cookies
       - pixelpod_data:/data
     restart: unless-stopped
 
 volumes:
+  # Named volume keeps all server state across container rebuilds.
+  # To wipe state completely: docker compose down -v
   pixelpod_data:
