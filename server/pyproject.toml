@@ -1,0 +1,30 @@
+[project]
+name = "pixelpod-server"
+version = "0.1.0"
+description = "Local audio library and iPod sync server for PixelPod."
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "mutagen>=1.47.0",
+    "python-multipart>=0.0.9",
+    "aiofiles>=24.1.0",
+    "spotipy>=2.24.0",
+    "yt-dlp>=2024.1.0",
+    "pyacoustid>=1.3.0",
+    "apscheduler>=3.10.4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "httpx>=0.27.0",
+]
+
+[tool.pytest.ini_options]
+# Run from: cd test/server && pytest -v
+# Or from repo root: pytest test/server/ -v
+testpaths = ["../../../test/server"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]

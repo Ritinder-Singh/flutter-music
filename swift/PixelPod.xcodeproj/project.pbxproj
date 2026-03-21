@@ -1,0 +1,841 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		FF000000000000000000001 /* PixelPodApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000000000000000000001 /* PixelPodApp.swift */; };
+		FF000000000000000000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000000000000000000002 /* ContentView.swift */; };
+		FF000000000000000000003 /* AudioPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000000000000000000003 /* AudioPlayer.swift */; };
+		FF000000000000000000004 /* Track.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000000000000000000004 /* Track.swift */; };
+		FF000000000000000000005 /* Album.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000000000000000000005 /* Album.swift */; };
+		FF000000000000000000006 /* Artist.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000000000000000000006 /* Artist.swift */; };
+		FF000000000000000000007 /* Playlist.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000000000000000000007 /* Playlist.swift */; };
+		FF000000000000000000008 /* SyncStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000000000000000000008 /* SyncStatus.swift */; };
+		FF000000000000000000009 /* ImportJob.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000000000000000000009 /* ImportJob.swift */; };
+		FF00000000000000000000A /* LinkedPlaylist.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE00000000000000000000A /* LinkedPlaylist.swift */; };
+		FF00000000000000000000B /* StorageInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE00000000000000000000B /* StorageInfo.swift */; };
+		FF00000000000000000000C /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE00000000000000000000C /* APIClient.swift */; };
+		FF00000000000000000000D /* APIClientProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE00000000000000000000D /* APIClientProtocol.swift */; };
+		FF00000000000000000000E /* APIError.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE00000000000000000000E /* APIError.swift */; };
+		FF00000000000000000000F /* Endpoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE00000000000000000000F /* Endpoint.swift */; };
+		FF000000000000000000010 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000000000000000000010 /* AppSettings.swift */; };
+		FF000000000000000000011 /* AlbumsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000000000000000000011 /* AlbumsView.swift */; };
+		FF000000000000000000012 /* AlbumsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000000000000000000012 /* AlbumsViewModel.swift */; };
+		FF000000000000000000013 /* AlbumDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000000000000000000013 /* AlbumDetailView.swift */; };
+		FF000000000000000000014 /* ArtistsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000000000000000000014 /* ArtistsView.swift */; };
+		FF000000000000000000015 /* ArtistsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000000000000000000015 /* ArtistsViewModel.swift */; };
+		FF000000000000000000016 /* ArtistDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000000000000000000016 /* ArtistDetailView.swift */; };
+		FF000000000000000000017 /* ImportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000000000000000000017 /* ImportView.swift */; };
+		FF000000000000000000018 /* ImportViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000000000000000000018 /* ImportViewModel.swift */; };
+		FF000000000000000000019 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000000000000000000019 /* LibraryView.swift */; };
+		FF00000000000000000001A /* LibraryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE00000000000000000001A /* LibraryViewModel.swift */; };
+		FF00000000000000000001B /* TrackDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE00000000000000000001B /* TrackDetailView.swift */; };
+		FF00000000000000000001C /* TrackDetailViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE00000000000000000001C /* TrackDetailViewModel.swift */; };
+		FF00000000000000000001D /* TrackRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE00000000000000000001D /* TrackRowView.swift */; };
+		FF00000000000000000001E /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE00000000000000000001E /* OnboardingView.swift */; };
+		FF00000000000000000001F /* MiniPlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE00000000000000000001F /* MiniPlayerView.swift */; };
+		FF000000000000000000020 /* NowPlayingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000000000000000000020 /* NowPlayingView.swift */; };
+		FF000000000000000000021 /* PlaylistsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000000000000000000021 /* PlaylistsView.swift */; };
+		FF000000000000000000022 /* PlaylistsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000000000000000000022 /* PlaylistsViewModel.swift */; };
+		FF000000000000000000023 /* PlaylistDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000000000000000000023 /* PlaylistDetailView.swift */; };
+		FF000000000000000000024 /* PlaylistDetailViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000000000000000000024 /* PlaylistDetailViewModel.swift */; };
+		FF000000000000000000025 /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000000000000000000025 /* SearchView.swift */; };
+		FF000000000000000000026 /* SearchViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000000000000000000026 /* SearchViewModel.swift */; };
+		FF000000000000000000027 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000000000000000000027 /* SettingsView.swift */; };
+		FF000000000000000000028 /* StorageDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000000000000000000028 /* StorageDashboardView.swift */; };
+		FF000000000000000000029 /* SyncView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000000000000000000029 /* SyncView.swift */; };
+		FF00000000000000000002A /* SyncViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE00000000000000000002A /* SyncViewModel.swift */; };
+		FF00000000000000000002B /* UploadView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE00000000000000000002B /* UploadView.swift */; };
+		FF00000000000000000002C /* UploadViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE00000000000000000002C /* UploadViewModel.swift */; };
+		FF00000000000000000002D /* TimeInterval+Format.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE00000000000000000002D /* TimeInterval+Format.swift */; };
+		FF00000000000000000002E /* Int+ByteFormat.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE00000000000000000002E /* Int+ByteFormat.swift */; };
+		FF00000000000000000002F /* AlbumArtView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE00000000000000000002F /* AlbumArtView.swift */; };
+		FF000000000000000000030 /* ErrorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000000000000000000030 /* ErrorView.swift */; };
+		FF000000000000000000031 /* LoadingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000000000000000000031 /* LoadingView.swift */; };
+		/* Test build files */
+		FF000000000000000000051 /* MockAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000000000000000000051 /* MockAPIClient.swift */; };
+		FF000000000000000000052 /* LibraryViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000000000000000000052 /* LibraryViewModelTests.swift */; };
+		FF000000000000000000053 /* PlaylistsViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000000000000000000053 /* PlaylistsViewModelTests.swift */; };
+		FF000000000000000000054 /* SyncViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000000000000000000054 /* SyncViewModelTests.swift */; };
+		FF000000000000000000055 /* UploadViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000000000000000000055 /* UploadViewModelTests.swift */; };
+		FF000000000000000000056 /* APIClientTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000000000000000000056 /* APIClientTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		DD000000000000000000001 /* PixelPod.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PixelPod.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DD000000000000000000002 /* PixelPodTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PixelPodTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		EE000000000000000000001 /* PixelPodApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PixelPodApp.swift; sourceTree = "<group>"; };
+		EE000000000000000000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		EE000000000000000000003 /* AudioPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPlayer.swift; sourceTree = "<group>"; };
+		EE000000000000000000004 /* Track.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Track.swift; sourceTree = "<group>"; };
+		EE000000000000000000005 /* Album.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Album.swift; sourceTree = "<group>"; };
+		EE000000000000000000006 /* Artist.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Artist.swift; sourceTree = "<group>"; };
+		EE000000000000000000007 /* Playlist.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Playlist.swift; sourceTree = "<group>"; };
+		EE000000000000000000008 /* SyncStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncStatus.swift; sourceTree = "<group>"; };
+		EE000000000000000000009 /* ImportJob.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportJob.swift; sourceTree = "<group>"; };
+		EE00000000000000000000A /* LinkedPlaylist.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinkedPlaylist.swift; sourceTree = "<group>"; };
+		EE00000000000000000000B /* StorageInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorageInfo.swift; sourceTree = "<group>"; };
+		EE00000000000000000000C /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
+		EE00000000000000000000D /* APIClientProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClientProtocol.swift; sourceTree = "<group>"; };
+		EE00000000000000000000E /* APIError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIError.swift; sourceTree = "<group>"; };
+		EE00000000000000000000F /* Endpoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Endpoint.swift; sourceTree = "<group>"; };
+		EE000000000000000000010 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		EE000000000000000000011 /* AlbumsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlbumsView.swift; sourceTree = "<group>"; };
+		EE000000000000000000012 /* AlbumsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlbumsViewModel.swift; sourceTree = "<group>"; };
+		EE000000000000000000013 /* AlbumDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlbumDetailView.swift; sourceTree = "<group>"; };
+		EE000000000000000000014 /* ArtistsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtistsView.swift; sourceTree = "<group>"; };
+		EE000000000000000000015 /* ArtistsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtistsViewModel.swift; sourceTree = "<group>"; };
+		EE000000000000000000016 /* ArtistDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtistDetailView.swift; sourceTree = "<group>"; };
+		EE000000000000000000017 /* ImportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportView.swift; sourceTree = "<group>"; };
+		EE000000000000000000018 /* ImportViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportViewModel.swift; sourceTree = "<group>"; };
+		EE000000000000000000019 /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+		EE00000000000000000001A /* LibraryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryViewModel.swift; sourceTree = "<group>"; };
+		EE00000000000000000001B /* TrackDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackDetailView.swift; sourceTree = "<group>"; };
+		EE00000000000000000001C /* TrackDetailViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackDetailViewModel.swift; sourceTree = "<group>"; };
+		EE00000000000000000001D /* TrackRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackRowView.swift; sourceTree = "<group>"; };
+		EE00000000000000000001E /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		EE00000000000000000001F /* MiniPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniPlayerView.swift; sourceTree = "<group>"; };
+		EE000000000000000000020 /* NowPlayingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NowPlayingView.swift; sourceTree = "<group>"; };
+		EE000000000000000000021 /* PlaylistsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaylistsView.swift; sourceTree = "<group>"; };
+		EE000000000000000000022 /* PlaylistsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaylistsViewModel.swift; sourceTree = "<group>"; };
+		EE000000000000000000023 /* PlaylistDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaylistDetailView.swift; sourceTree = "<group>"; };
+		EE000000000000000000024 /* PlaylistDetailViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaylistDetailViewModel.swift; sourceTree = "<group>"; };
+		EE000000000000000000025 /* SearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchView.swift; sourceTree = "<group>"; };
+		EE000000000000000000026 /* SearchViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchViewModel.swift; sourceTree = "<group>"; };
+		EE000000000000000000027 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		EE000000000000000000028 /* StorageDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorageDashboardView.swift; sourceTree = "<group>"; };
+		EE000000000000000000029 /* SyncView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncView.swift; sourceTree = "<group>"; };
+		EE00000000000000000002A /* SyncViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncViewModel.swift; sourceTree = "<group>"; };
+		EE00000000000000000002B /* UploadView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UploadView.swift; sourceTree = "<group>"; };
+		EE00000000000000000002C /* UploadViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UploadViewModel.swift; sourceTree = "<group>"; };
+		EE00000000000000000002D /* TimeInterval+Format.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TimeInterval+Format.swift"; sourceTree = "<group>"; };
+		EE00000000000000000002E /* Int+ByteFormat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Int+ByteFormat.swift"; sourceTree = "<group>"; };
+		EE00000000000000000002F /* AlbumArtView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlbumArtView.swift; sourceTree = "<group>"; };
+		EE000000000000000000030 /* ErrorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorView.swift; sourceTree = "<group>"; };
+		EE000000000000000000031 /* LoadingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadingView.swift; sourceTree = "<group>"; };
+		EE000000000000000000050 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		EE000000000000000000051 /* MockAPIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockAPIClient.swift; sourceTree = "<group>"; };
+		EE000000000000000000052 /* LibraryViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryViewModelTests.swift; sourceTree = "<group>"; };
+		EE000000000000000000053 /* PlaylistsViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaylistsViewModelTests.swift; sourceTree = "<group>"; };
+		EE000000000000000000054 /* SyncViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncViewModelTests.swift; sourceTree = "<group>"; };
+		EE000000000000000000055 /* UploadViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UploadViewModelTests.swift; sourceTree = "<group>"; };
+		EE000000000000000000056 /* APIClientTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClientTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		AA000000000000000000003 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA000000000000000000006 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		CC000000000000000000001 /* MainGroup */ = {
+			isa = PBXGroup;
+			children = (
+				CC000000000000000000002 /* PixelPod */,
+				CC000000000000000000003 /* PixelPodTests */,
+				CC000000000000000000004 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		CC000000000000000000002 /* PixelPod */ = {
+			isa = PBXGroup;
+			children = (
+				CC00000000000000000000A /* App */,
+				CC00000000000000000000B /* Core */,
+				CC00000000000000000000C /* Features */,
+				CC00000000000000000000D /* Shared */,
+				EE000000000000000000050 /* Info.plist */,
+			);
+			path = PixelPod;
+			sourceTree = "<group>";
+		};
+		CC00000000000000000000A /* App */ = {
+			isa = PBXGroup;
+			children = (
+				EE000000000000000000001 /* PixelPodApp.swift */,
+				EE000000000000000000002 /* ContentView.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		CC00000000000000000000B /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				CC00000000000000000000E /* Audio */,
+				CC00000000000000000000F /* Models */,
+				CC000000000000000000010 /* Networking */,
+				CC000000000000000000011 /* Persistence */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		CC00000000000000000000E /* Audio */ = {
+			isa = PBXGroup;
+			children = (
+				EE000000000000000000003 /* AudioPlayer.swift */,
+			);
+			path = Audio;
+			sourceTree = "<group>";
+		};
+		CC00000000000000000000F /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				EE000000000000000000004 /* Track.swift */,
+				EE000000000000000000005 /* Album.swift */,
+				EE000000000000000000006 /* Artist.swift */,
+				EE000000000000000000007 /* Playlist.swift */,
+				EE000000000000000000008 /* SyncStatus.swift */,
+				EE000000000000000000009 /* ImportJob.swift */,
+				EE00000000000000000000A /* LinkedPlaylist.swift */,
+				EE00000000000000000000B /* StorageInfo.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		CC000000000000000000010 /* Networking */ = {
+			isa = PBXGroup;
+			children = (
+				EE00000000000000000000C /* APIClient.swift */,
+				EE00000000000000000000D /* APIClientProtocol.swift */,
+				EE00000000000000000000E /* APIError.swift */,
+				EE00000000000000000000F /* Endpoint.swift */,
+			);
+			path = Networking;
+			sourceTree = "<group>";
+		};
+		CC000000000000000000011 /* Persistence */ = {
+			isa = PBXGroup;
+			children = (
+				EE000000000000000000010 /* AppSettings.swift */,
+			);
+			path = Persistence;
+			sourceTree = "<group>";
+		};
+		CC00000000000000000000C /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				CC000000000000000000012 /* Albums */,
+				CC000000000000000000013 /* Artists */,
+				CC000000000000000000014 /* Import */,
+				CC000000000000000000015 /* Library */,
+				CC000000000000000000016 /* Onboarding */,
+				CC000000000000000000017 /* Player */,
+				CC000000000000000000018 /* Playlists */,
+				CC000000000000000000019 /* Search */,
+				CC00000000000000000001A /* Settings */,
+				CC00000000000000000001B /* Storage */,
+				CC00000000000000000001C /* Sync */,
+				CC00000000000000000001D /* Upload */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		CC000000000000000000012 /* Albums */ = {
+			isa = PBXGroup;
+			children = (
+				EE000000000000000000011 /* AlbumsView.swift */,
+				EE000000000000000000012 /* AlbumsViewModel.swift */,
+				EE000000000000000000013 /* AlbumDetailView.swift */,
+			);
+			path = Albums;
+			sourceTree = "<group>";
+		};
+		CC000000000000000000013 /* Artists */ = {
+			isa = PBXGroup;
+			children = (
+				EE000000000000000000014 /* ArtistsView.swift */,
+				EE000000000000000000015 /* ArtistsViewModel.swift */,
+				EE000000000000000000016 /* ArtistDetailView.swift */,
+			);
+			path = Artists;
+			sourceTree = "<group>";
+		};
+		CC000000000000000000014 /* Import */ = {
+			isa = PBXGroup;
+			children = (
+				EE000000000000000000017 /* ImportView.swift */,
+				EE000000000000000000018 /* ImportViewModel.swift */,
+			);
+			path = Import;
+			sourceTree = "<group>";
+		};
+		CC000000000000000000015 /* Library */ = {
+			isa = PBXGroup;
+			children = (
+				EE000000000000000000019 /* LibraryView.swift */,
+				EE00000000000000000001A /* LibraryViewModel.swift */,
+				EE00000000000000000001B /* TrackDetailView.swift */,
+				EE00000000000000000001C /* TrackDetailViewModel.swift */,
+				EE00000000000000000001D /* TrackRowView.swift */,
+			);
+			path = Library;
+			sourceTree = "<group>";
+		};
+		CC000000000000000000016 /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				EE00000000000000000001E /* OnboardingView.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		CC000000000000000000017 /* Player */ = {
+			isa = PBXGroup;
+			children = (
+				EE00000000000000000001F /* MiniPlayerView.swift */,
+				EE000000000000000000020 /* NowPlayingView.swift */,
+			);
+			path = Player;
+			sourceTree = "<group>";
+		};
+		CC000000000000000000018 /* Playlists */ = {
+			isa = PBXGroup;
+			children = (
+				EE000000000000000000021 /* PlaylistsView.swift */,
+				EE000000000000000000022 /* PlaylistsViewModel.swift */,
+				EE000000000000000000023 /* PlaylistDetailView.swift */,
+				EE000000000000000000024 /* PlaylistDetailViewModel.swift */,
+			);
+			path = Playlists;
+			sourceTree = "<group>";
+		};
+		CC000000000000000000019 /* Search */ = {
+			isa = PBXGroup;
+			children = (
+				EE000000000000000000025 /* SearchView.swift */,
+				EE000000000000000000026 /* SearchViewModel.swift */,
+			);
+			path = Search;
+			sourceTree = "<group>";
+		};
+		CC00000000000000000001A /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				EE000000000000000000027 /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		CC00000000000000000001B /* Storage */ = {
+			isa = PBXGroup;
+			children = (
+				EE000000000000000000028 /* StorageDashboardView.swift */,
+			);
+			path = Storage;
+			sourceTree = "<group>";
+		};
+		CC00000000000000000001C /* Sync */ = {
+			isa = PBXGroup;
+			children = (
+				EE000000000000000000029 /* SyncView.swift */,
+				EE00000000000000000002A /* SyncViewModel.swift */,
+			);
+			path = Sync;
+			sourceTree = "<group>";
+		};
+		CC00000000000000000001D /* Upload */ = {
+			isa = PBXGroup;
+			children = (
+				EE00000000000000000002B /* UploadView.swift */,
+				EE00000000000000000002C /* UploadViewModel.swift */,
+			);
+			path = Upload;
+			sourceTree = "<group>";
+		};
+		CC00000000000000000000D /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				CC00000000000000000001E /* Extensions */,
+				CC00000000000000000001F /* Views */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		CC00000000000000000001E /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				EE00000000000000000002D /* TimeInterval+Format.swift */,
+				EE00000000000000000002E /* Int+ByteFormat.swift */,
+			);
+			path = Extensions;
+			sourceTree = "<group>";
+		};
+		CC00000000000000000001F /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				EE00000000000000000002F /* AlbumArtView.swift */,
+				EE000000000000000000030 /* ErrorView.swift */,
+				EE000000000000000000031 /* LoadingView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		CC000000000000000000003 /* PixelPodTests */ = {
+			isa = PBXGroup;
+			children = (
+				CC000000000000000000020 /* Mocks */,
+				CC000000000000000000021 /* ViewModels */,
+				CC000000000000000000022 /* Networking */,
+			);
+			path = PixelPodTests;
+			sourceTree = "<group>";
+		};
+		CC000000000000000000020 /* Mocks */ = {
+			isa = PBXGroup;
+			children = (
+				EE000000000000000000051 /* MockAPIClient.swift */,
+			);
+			path = Mocks;
+			sourceTree = "<group>";
+		};
+		CC000000000000000000021 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				EE000000000000000000052 /* LibraryViewModelTests.swift */,
+				EE000000000000000000053 /* PlaylistsViewModelTests.swift */,
+				EE000000000000000000054 /* SyncViewModelTests.swift */,
+				EE000000000000000000055 /* UploadViewModelTests.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		CC000000000000000000022 /* Networking */ = {
+			isa = PBXGroup;
+			children = (
+				EE000000000000000000056 /* APIClientTests.swift */,
+			);
+			path = Networking;
+			sourceTree = "<group>";
+		};
+		CC000000000000000000004 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				DD000000000000000000001 /* PixelPod.app */,
+				DD000000000000000000002 /* PixelPodTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		BBBBBBBBBBBBBBBBBBBBBBBBB /* PixelPod */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA000000000000000000011 /* Build configuration list for PBXNativeTarget "PixelPod" */;
+			buildPhases = (
+				AA000000000000000000001 /* Sources */,
+				AA000000000000000000002 /* Resources */,
+				AA000000000000000000003 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PixelPod;
+			packageProductDependencies = (
+			);
+			productName = PixelPod;
+			productReference = DD000000000000000000001 /* PixelPod.app */;
+			productType = "com.apple.product-type.application";
+		};
+		CCCCCCCCCCCCCCCCCCCCCCCCC /* PixelPodTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA000000000000000000012 /* Build configuration list for PBXNativeTarget "PixelPodTests" */;
+			buildPhases = (
+				AA000000000000000000005 /* Sources */,
+				AA000000000000000000006 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AA000000000000000000009 /* PBXTargetDependency */,
+			);
+			name = PixelPodTests;
+			packageProductDependencies = (
+			);
+			productName = PixelPodTests;
+			productReference = DD000000000000000000002 /* PixelPodTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AAAAAAAAAAAAAAAAAAAAAAAA /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					BBBBBBBBBBBBBBBBBBBBBBBBB = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					CCCCCCCCCCCCCCCCCCCCCCCCC = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = BBBBBBBBBBBBBBBBBBBBBBBBB;
+					};
+				};
+			};
+			buildConfigurationList = AA000000000000000000010 /* Build configuration list for PBXProject "PixelPod" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = CC000000000000000000001 /* MainGroup */;
+			productRefGroup = CC000000000000000000004 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				BBBBBBBBBBBBBBBBBBBBBBBBB /* PixelPod */,
+				CCCCCCCCCCCCCCCCCCCCCCCCC /* PixelPodTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AA000000000000000000002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AA000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FF000000000000000000001 /* PixelPodApp.swift in Sources */,
+				FF000000000000000000002 /* ContentView.swift in Sources */,
+				FF000000000000000000003 /* AudioPlayer.swift in Sources */,
+				FF000000000000000000004 /* Track.swift in Sources */,
+				FF000000000000000000005 /* Album.swift in Sources */,
+				FF000000000000000000006 /* Artist.swift in Sources */,
+				FF000000000000000000007 /* Playlist.swift in Sources */,
+				FF000000000000000000008 /* SyncStatus.swift in Sources */,
+				FF000000000000000000009 /* ImportJob.swift in Sources */,
+				FF00000000000000000000A /* LinkedPlaylist.swift in Sources */,
+				FF00000000000000000000B /* StorageInfo.swift in Sources */,
+				FF00000000000000000000C /* APIClient.swift in Sources */,
+				FF00000000000000000000D /* APIClientProtocol.swift in Sources */,
+				FF00000000000000000000E /* APIError.swift in Sources */,
+				FF00000000000000000000F /* Endpoint.swift in Sources */,
+				FF000000000000000000010 /* AppSettings.swift in Sources */,
+				FF000000000000000000011 /* AlbumsView.swift in Sources */,
+				FF000000000000000000012 /* AlbumsViewModel.swift in Sources */,
+				FF000000000000000000013 /* AlbumDetailView.swift in Sources */,
+				FF000000000000000000014 /* ArtistsView.swift in Sources */,
+				FF000000000000000000015 /* ArtistsViewModel.swift in Sources */,
+				FF000000000000000000016 /* ArtistDetailView.swift in Sources */,
+				FF000000000000000000017 /* ImportView.swift in Sources */,
+				FF000000000000000000018 /* ImportViewModel.swift in Sources */,
+				FF000000000000000000019 /* LibraryView.swift in Sources */,
+				FF00000000000000000001A /* LibraryViewModel.swift in Sources */,
+				FF00000000000000000001B /* TrackDetailView.swift in Sources */,
+				FF00000000000000000001C /* TrackDetailViewModel.swift in Sources */,
+				FF00000000000000000001D /* TrackRowView.swift in Sources */,
+				FF00000000000000000001E /* OnboardingView.swift in Sources */,
+				FF00000000000000000001F /* MiniPlayerView.swift in Sources */,
+				FF000000000000000000020 /* NowPlayingView.swift in Sources */,
+				FF000000000000000000021 /* PlaylistsView.swift in Sources */,
+				FF000000000000000000022 /* PlaylistsViewModel.swift in Sources */,
+				FF000000000000000000023 /* PlaylistDetailView.swift in Sources */,
+				FF000000000000000000024 /* PlaylistDetailViewModel.swift in Sources */,
+				FF000000000000000000025 /* SearchView.swift in Sources */,
+				FF000000000000000000026 /* SearchViewModel.swift in Sources */,
+				FF000000000000000000027 /* SettingsView.swift in Sources */,
+				FF000000000000000000028 /* StorageDashboardView.swift in Sources */,
+				FF000000000000000000029 /* SyncView.swift in Sources */,
+				FF00000000000000000002A /* SyncViewModel.swift in Sources */,
+				FF00000000000000000002B /* UploadView.swift in Sources */,
+				FF00000000000000000002C /* UploadViewModel.swift in Sources */,
+				FF00000000000000000002D /* TimeInterval+Format.swift in Sources */,
+				FF00000000000000000002E /* Int+ByteFormat.swift in Sources */,
+				FF00000000000000000002F /* AlbumArtView.swift in Sources */,
+				FF000000000000000000030 /* ErrorView.swift in Sources */,
+				FF000000000000000000031 /* LoadingView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA000000000000000000005 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FF000000000000000000051 /* MockAPIClient.swift in Sources */,
+				FF000000000000000000052 /* LibraryViewModelTests.swift in Sources */,
+				FF000000000000000000053 /* PlaylistsViewModelTests.swift in Sources */,
+				FF000000000000000000054 /* SyncViewModelTests.swift in Sources */,
+				FF000000000000000000055 /* UploadViewModelTests.swift in Sources */,
+				FF000000000000000000056 /* APIClientTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		AA000000000000000000009 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = BBBBBBBBBBBBBBBBBBBBBBBBB /* PixelPod */;
+			targetProxy = AA00000000000000000000A /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXContainerItemProxy section */
+		AA00000000000000000000A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AAAAAAAAAAAAAAAAAAAAAAAA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BBBBBBBBBBBBBBBBBBBBBBBBB;
+			remoteInfo = PixelPod;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin XCBuildConfiguration section */
+		BB000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_CYCLE = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		BB000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		BB000000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = PixelPod/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.pixelpod.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		BB000000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = PixelPod/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.pixelpod.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		BB000000000000000000005 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = PixelPodTests;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.pixelpod.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PixelPod.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PixelPod";
+			};
+			name = Debug;
+		};
+		BB000000000000000000006 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = PixelPodTests;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.pixelpod.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PixelPod.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PixelPod";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AA000000000000000000010 /* Build configuration list for PBXProject "PixelPod" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BB000000000000000000001 /* Debug */,
+				BB000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA000000000000000000011 /* Build configuration list for PBXNativeTarget "PixelPod" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BB000000000000000000003 /* Debug */,
+				BB000000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA000000000000000000012 /* Build configuration list for PBXNativeTarget "PixelPodTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BB000000000000000000005 /* Debug */,
+				BB000000000000000000006 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+	};
+	rootObject = AAAAAAAAAAAAAAAAAAAAAAAA /* Project object */;
+}

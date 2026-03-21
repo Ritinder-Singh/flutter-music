@@ -1,0 +1,38 @@
+name: pixelpod
+description: "A cross-platform companion app bridging classic iPod hardware with modern music management workflows."
+publish_to: 'none'
+
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.7.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  freezed_annotation: ^2.4.0
+  # Navigation
+  go_router: ^13.0.0
+  # State management
+  flutter_riverpod: ^2.5.0
+  # HTTP client
+  dio: ^5.4.0
+  # Persistence
+  shared_preferences: ^2.2.0
+  # Audio playback
+  just_audio: ^0.9.36
+  audio_service: ^0.18.12
+  # File picking for upload
+  file_picker: ^8.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  freezed: ^2.5.0
+  build_runner: ^2.4.0
+  mockito: ^5.4.0
+
+flutter:
+  uses-material-design: true

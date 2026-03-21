@@ -1,3 +1,12 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+uv.lock
+
+# PixelPod server data
+server/data/
+
 # Miscellaneous
 *.class
 *.log
@@ -18,20 +27,19 @@ migrate_working_dir/
 *.iws
 .idea/
 
-# The .vscode folder contains launch configuration and tasks you configure in
-# VS Code which you may wish to be included in version control, so this line
-# is commented out by default.
+# VS Code
 #.vscode/
 
 # Flutter/Dart/Pub related
 **/doc/api/
 **/ios/Flutter/.last_build_id
-.dart_tool/
-.flutter-plugins-dependencies
+flutter/.dart_tool/
+flutter/.flutter-plugins
+flutter/.flutter-plugins-dependencies
 .pub-cache/
 .pub/
-/build/
-/coverage/
+flutter/build/
+flutter/coverage/
 
 # Symbolication related
 app.*.symbols
@@ -39,7 +47,22 @@ app.*.symbols
 # Obfuscation related
 app.*.map.json
 
-# Android Studio will place build artifacts here
-/android/app/debug
-/android/app/profile
-/android/app/release
+# Android Studio build artifacts
+flutter/android/app/debug
+flutter/android/app/profile
+flutter/android/app/release
+
+# pytest / test artifacts
+test/server/.pytest_cache/
+test/server/__pycache__/
+test/__pycache__/
+
+# PixelPod server credentials (never commit)
+server/data/spotify_tokens.json
+server/data/youtube_cookies.txt
+server/data/queue.json
+
+# Xcode build artifacts
+swift/DerivedData/
+swift/*.xcodeproj/xcuserdata/
+swift/*.xcworkspace/xcuserdata/
